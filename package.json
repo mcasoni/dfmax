@@ -1,7 +1,7 @@
 {
   "name": "dfmax",
   "version": "0.2.0",
-  "description": "DFMAX - Design Framework of MAX: a coding-agent skill guiding software projects from concept to debugged, documented, pushed app",
+  "description": "DFMAX - Design Framework by MAX: a coding-agent skill guiding software projects from concept to debugged, documented, pushed app",
   "keywords": ["pi-package", "skills"],
   "license": "MIT",
   "pi": {
