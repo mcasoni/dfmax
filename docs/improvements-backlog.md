@@ -148,3 +148,22 @@
 - HAOS prerequisites (container needs Node for Pi + git + python3) are documented in
   `docs/tutorial.md`; `update_dashboard.py` is stdlib-only with no
   Windows-specific calls (2026-12-06 review).
+
+## B10 — Update notifications (open, v0.2.1 candidate)
+
+- **What:** give an installed DFMAX a way to learn that a new revision was published.
+  (a) **Pi package install** (`pi install git:github.com/mcasoni/dfmax`): already
+  covered by Pi's built-in "Extension Updates" changelog notice — Pi shows CHANGELOG
+  entries newer than the last seen version at the next launch, matched against the
+  `package.json` `version` field. Requirements: each release bumps `package.json`
+  version and adds a matching `## [x.y.z]` heading in CHANGELOG.md (true since
+  0.2.0). The version *check* is manual: `pi update git:github.com/mcasoni/dfmax`
+  (or `pi update --extensions` for all packages) — document this in INSTALL.md and
+  MANUAL.md.
+  (b) **Copied-skill install** (`python install.py`): no mechanism exists — add
+  `python install.py --check-update` (stdlib-only fetch of the raw `package.json`
+  from GitHub, compare versions, print "update available: x.y.z" + changelog link);
+  optionally a Windows scheduled-task recipe in the manual for a periodic check.
+- **Why:** once `install.py` copies skills they are static files; users have no
+  signal that a newer revision exists upstream.
+- **Status:** open — proposed for v0.2.1 (installer + docs change only).
