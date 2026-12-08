@@ -127,6 +127,27 @@ HAOS host or any remote server. Two tips for remote setups:
   `http://<server>:8123/local/dfmax/dashboard.html` in your browser. You set
   this up in the config's Dashboard section at Step 0 — or ask DFMAX to add it.
 
+## Updating DFMAX — and how you get notified
+
+How you update depends on how you installed:
+
+- **Pi package install** (`pi install git:github.com/mcasoni/dfmax`): run
+  `pi update git:github.com/mcasoni/dfmax` — or `pi update --extensions` to
+  update every installed package at once. After an update, Pi shows the new
+  CHANGELOG entries under **"Extension Updates"** at the next launch: that is
+  your automatic "a new revision was installed" notification — nothing to
+  configure.
+- **Folder-copy install** (`python install.py`): copied skills are static
+  files and there is no notification. To update: `git pull` (or re-clone) the
+  repository, then re-run `python install.py` (it replaces the copied skills
+  in place). An online update check (`--check-update`) is planned — see B10
+  in `docs/improvements-backlog.md`.
+
+Note for DFMAX maintainers publishing a new revision: Pi's notification only
+fires if the release **bumps `"version"` in `package.json`** and adds a
+matching `## [x.y.z] — date` section to `CHANGELOG.md`. Both are already in
+place in this repository — keep doing it for every release.
+
 ## Uninstalling
 
 Delete the copied folders: `dfmax/`, `grill-me/`, `grilling/`, `ponytail/`

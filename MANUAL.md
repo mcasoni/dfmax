@@ -215,6 +215,11 @@ event, `<ISO timestamp> | <state> | <detail>`).
   clone (it replaces the copied skills in place).
 - Update a Pi package install: `pi update` (or re-run
   `pi install git:github.com/mcasoni/dfmax`).
+- Notification: after a Pi package update, Pi shows the new CHANGELOG entries
+  under "Extension Updates" at the next launch — the automatic "new revision"
+  notice. (Folder-copy installs have no notification; re-run
+  `python install.py` from an updated clone. An `--check-update` option is
+  planned — see B10 in `docs/improvements-backlog.md`.)
 - Move a project to another machine: copy the project folder; DFMAX
   re-resolves the skill root at the next resume (a stale recorded path is
   detected and fixed), and per-project state (`dfmax/`) travels with the
