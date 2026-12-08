@@ -83,7 +83,7 @@ projects under MIT licenses — see `THIRD-PARTY-NOTICES.md`.
   resuming, failure handling.
 - **docs/tutorial.md** — a worked step-by-step walkthrough of a real run.
 - **docs/design.md** — the design doc (what DFMAX is and why it is built this way).
-- **docs/improvements-backlog.md** — the dogfood-driven improvement log (all items applied).
+- **docs/improvements-backlog.md** — the validation-driven improvement log (all items applied).
 
 ## License
 

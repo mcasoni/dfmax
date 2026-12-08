@@ -5,9 +5,8 @@ semantic: breaking.feature.fix.
 
 ## [0.2.0] — 2026-12-08
 
-Dogfood-driven release: the framework was run end-to-end on a real project
-(an SVG floor-plan editor) and every rough edge found on the way was fixed
-before this release.
+Validation-driven release: the framework was run end-to-end on a real
+project and every rough edge found on the way was fixed before this release.
 
 ### Added
 

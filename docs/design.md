@@ -33,7 +33,7 @@ dfmax/                            ← repo root (this repository)
   docs/                           ← the framework's own documents
     design.md                     ← this design doc
     tutorial.md                   ← the step-by-step guide
-    improvements-backlog.md       ← dogfood-driven improvement log (all applied)
+    improvements-backlog.md       ← validation-driven improvement log (all applied)
   README.md / INSTALL.md / MANUAL.md / CHANGELOG.md / LICENSE
   package.json                    ← Pi package manifest (pi.skills → ./skills)
   THIRD-PARTY-NOTICES.md          ← licenses of the embedded third-party skills
@@ -111,9 +111,7 @@ resume, so configs copied between machines keep working.
 
 ## How it was validated
 
-DFMAX was dogfooded end-to-end on a real project (an SVG floor-plan editor:
-room/wall polygon extraction from SVG to JSON, linking and viewing, mouse
-coordinates) driven entirely through the framework. Every rough edge found
-during that run was recorded in `docs/improvements-backlog.md` and applied
-before the v0.2.0 release. The dogfood project is a *consumer* of DFMAX, not
-part of it.
+DFMAX was validated end-to-end on a real project driven entirely through the
+framework. Every rough edge found during that run was recorded in
+`docs/improvements-backlog.md` and applied before the v0.2.0 release. The
+validated project is a *consumer* of DFMAX, not part of it.

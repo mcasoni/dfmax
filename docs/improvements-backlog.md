@@ -1,7 +1,7 @@
 # DFMAX Improvements Backlog
 
-> Collected during the SVGEditor dogfooding (DFMAX v0.2 first tutorial run).
-> Rule: items are applied to DFMAX at the END of the SVGEditor test case, unless the
+> Collected during DFMAX's first end-to-end validation run (v0.2 tutorial run).
+> Rule: items are applied to DFMAX at the END of the validation test case, unless the
 > user asks earlier. Mark `[x]` when applied.
 >
 > **Status: all items applied in v0.2.0 (2026-12-08).** Kept as the record of
@@ -40,7 +40,7 @@
 - **Why:** config copied between machines otherwise breaks the dashboard script path.
 - [x] applied — integrated 2026-12-08
 
-## B4 — Resume semantics after Step 0 confirmation (dogfood finding #1)
+## B4 — Resume semantics after Step 0 confirmation (validation finding #1)
 
 - **What:** codify the convention applied on 2026-12-06: when the user confirms the
   config at the Step 0 gate, run the dashboard update for the NEXT step's state
@@ -54,11 +54,12 @@
 
 ## B5 — Housekeeping (v0.2 leftover P2s)
 
-- **What:** (a) dogfood `dfmax/config.md` Docs line says `docs/` but the framework's
-  own documents live in `docs/dfmax/` — set it to `docs/dfmax`; (b) an internal plan
+- **What:** (a) the validation run's `dfmax/config.md` Docs line pointed at the wrong
+  folder (it said `docs/` while the framework's own documents live in a dedicated
+  docs folder) — set it to the actual path; (b) an internal plan
   document's task list said "13 PASS" — the suite is larger after the B-era tests…
   cosmetic consistency for the next reader.
-- **Why:** the dogfood config is also the reference example users will copy.
+- **Why:** the validated run's config is also the reference example users will copy.
 - [x] applied — integrated 2026-12-08
 
 ## B6 — End-of-reply guidance table becomes part of DFMAX (user requirement, 2026-12-08)
@@ -70,7 +71,7 @@
   the table orients the next interaction.
 - **Where:** `SKILL.md` (recap/interaction protocol), `references/steps.md` (recap
   protocol section), `references/user-guide.md` (what to expect from DFMAX replies).
-- **Why:** user confirmed (2026-12-08, during the SVGEditor run) the table is
+- **Why:** user confirmed (2026-12-08, during the validation run) the table is
   "extremely useful" — it states exactly what to type next, which is the core
   usability contract of a guided flow.
 - [x] applied — integrated 2026-12-08
@@ -82,7 +83,7 @@
   to be **empty** (including untracked files) and require `git ls-files` (or
   `git log --stat`) to show the intended files actually tracked. Never report "clean"
   from eyeballing an untracked-directory listing.
-- **Why (dogfood finding #2, 2026-12-08):** during the dogfood run the coder's 18
+- **Why (validation finding #2, 2026-12-08):** during the validation run the coder's 18
   files (`source/`, `tests/`, `README.md`, `docs/manual.md`, the v1 test report) sat
   **untracked for the entire flow** — every DFMAX step passed while only dashboard/
   report artifacts were committed. The miss was caught only at the final integration
@@ -91,7 +92,7 @@
   checklist); `references/user-guide.md` (what Step 8 reports).
 - [x] applied — integrated 2026-12-08
 
-## B8 — Dashboard script is the only sanctioned way to change dashboard state (dogfood finding #3)
+## B8 — Dashboard script is the only sanctioned way to change dashboard state (validation finding #3)
 
 - **What:** every dashboard state change during ANY step — including the iteration
   loop steps 6–8 — must go through `scripts/update_dashboard.py --state ... --detail
@@ -99,7 +100,7 @@
   dashboard.html). Hand-editing `status.md`/`runlog.md` is forbidden; if richer
   per-step detail is needed than the fixed template allows, extend the template
   (e.g. iteration-number field) instead of bypassing the script.
-- **Why (dogfood finding #3, 2026-12-08):** during the dogfood iterations 1–2 (steps
+- **Why (validation finding #3, 2026-12-08):** during the validation iterations 1–2 (steps
   6–8) the operator hand-edited status.md/runlog.md and never ran the script —
   dashboard.html stayed frozen at `step5-testing` with a log ending at step 5 through
   two full iteration cycles, while the user was actively watching it.
@@ -108,7 +109,7 @@
   `references/user-guide.md`.
 - [x] applied — integrated 2026-12-08
 
-## B9 — Iterations must be visible as first-class log entries (dogfood finding #4)
+## B9 — Iterations must be visible as first-class log entries (validation finding #4)
 
 - **What:** each iteration event — user feedback received, requirements update,
   coder dispatched, tester verdict, correction applied — produces its own runlog
@@ -116,7 +117,7 @@
   N of max 3: ..."), and the dashboard is regenerated after each so the HTML log the
   user watches always shows the current iteration history. The final iteration
   summary entry alone is not enough.
-- **Why (dogfood finding #4, 2026-12-08):** the run's two iterations were correctly
+- **Why (validation finding #4, 2026-12-08):** the run's two iterations were correctly
   recorded in runlog.md but never reached the dashboard the user actually reads
   (HTML stale, see B8) — from the user's view the iterations "did not exist".
   Codifying per-event entries makes an operator's shortcut visible immediately.
@@ -141,7 +142,7 @@
 
 ## Context notes (no code change)
 
-- Dogfood project graphic portability: do not over-engineer — the HA adaptation will
+- Sample project graphic portability: do not over-engineer — the HA adaptation will
   be its own work (user, 2026-12-06). The GUI-agnostic core rule in the project's
   `dfmax/config.md` is enough.
 - HAOS prerequisites (container needs Node for Pi + git + python3) are documented in
