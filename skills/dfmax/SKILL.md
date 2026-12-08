@@ -1,6 +1,6 @@
 ---
 name: dfmax
-description: Design Framework of MAX. Use when starting or continuing a guided software project: configures itself via prompts, then walks brainstorming, requirements, branching, sub-agent coding/testing, iteration, documentation, and commit/push with a live dashboard.
+description: "Design Framework by MAX. Use when starting or continuing a guided software project: configures itself via prompts, then walks brainstorming, requirements, branching, sub-agent coding/testing, iteration, documentation, and commit/push with a live dashboard."
 ---
 
 # DFMAX — Design Framework of MAX

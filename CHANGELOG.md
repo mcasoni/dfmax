@@ -3,6 +3,16 @@
 All notable changes to DFMAX. Dates are ISO (YYYY-MM-DD). Versions are
 semantic: breaking.feature.fix.
 
+## [0.2.1] — 2026-12-08
+
+Validation-driven release: the framework was run end-to-end on a real
+project and every rough edge found on the way was fixed before this release.
+
+### Changed
+
+- **The dfmax skill made visible to the agent** The dfmax skill wasn't
+  correctly formatted in SKILLS.md
+
 ## [0.2.0] — 2026-12-08
 
 Validation-driven release: the framework was run end-to-end on a real
