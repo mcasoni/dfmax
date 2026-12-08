@@ -13,6 +13,9 @@ sanctioned writer of `dfmax/dashboard/` — never hand-edit `status.md`, append 
 coherently; hand edits leave the HTML stale (the recorded state and the browser view
 diverge) and are the classic way an "updated" dashboard ends up frozen at an old step.
 If anything looks wrong, re-run the script for the current state.
+The cadence is **start-of-step, every accepted/declined option, and end-of-step** (see
+SKILL.md → Dashboard update). Steps marked `[disabled]` in `dfmax/config.md` render as
+`⊘ disabled` from the first update onward and are never marked done.
 
 ---
 

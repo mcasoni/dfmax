@@ -167,3 +167,27 @@
 - **Why:** once `install.py` copies skills they are static files; users have no
   signal that a newer revision exists upstream.
 - **Status:** open — proposed for v0.2.1 (installer + docs change only).
+
+## B5 — Dashboard lags behind the run (user observation, 2026-12-08 dfmax_test run)
+
+- **What:** the dashboard was only updated when a step *completed* — the browser
+  showed a step as pending long after work had moved on, and option decisions
+  (grill-me/ponytail accepted, take-or-skip answered "take") were invisible.
+- **Where:** `SKILL.md` (Dashboard update section), `references/steps.md`
+  (dashboard discipline).
+- **Why:** a live dashboard that trails the conversation defeats its purpose —
+  the user watches it precisely while a step is running.
+- [x] applied — 2026-12-08, three-moment cadence: step start, every
+  accepted/declined option, step end
+
+## B6 — Config-disabled steps shown as done (user observation, 2026-12-08 dfmax_test run)
+
+- **What:** steps marked `[disabled]` in the config checklist since Step 0 (here:
+  Steps 3 and 8 for a non-versioned project) were rendered `done` when the
+  pipeline reached `done`.
+- **Where:** `scripts/update_dashboard.py` (config checklist parsing + disabled
+  row marker), symbol lists in `SKILL.md`, `references/user-guide.md`,
+  `MANUAL.md`, `templates/config-template.md`.
+- **Why:** the step table is the run's truth — a step that never ran must never
+  read as completed.
+- [x] applied — 2026-12-08, new `⊘ disabled` marker + six unit tests

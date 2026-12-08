@@ -32,9 +32,22 @@ project documents go to the configured docs folder (default `docs/`) — see
 Step 3 (branch), Step 1 (brainstorm), Step 7 (document) are optional; when the next step
 is optional, ask the user take-or-skip after the recap.
 
-## Dashboard update (after every step — never skip)
+## Dashboard update (at every step start, every decision, and every step end — never skip)
 
-After each step (success or failure) run:
+The dashboard must never lag behind the conversation. Three update moments, all via
+the script (re-running the same state is fine — it appends to the runlog):
+
+1. **Step start** — when you announce a new step, immediately run the script for that
+   step's state with `--detail "started: <one line>"`, so the step shows as → current
+   while it runs.
+2. **Every decision** — when an option is accepted or declined (take-or-skip,
+   grill-me, ponytail), record it right away on the current step's state
+   (`--state <current-step-state> --detail "<decision>"`). A skip additionally records
+   `skipped:<step-state>`.
+3. **Step end** — success or failure, run the script with the result detail (as
+   before).
+
+Run:
 
 ```
 python <skill_root>/scripts/update_dashboard.py --root . --state <STATE> [--detail "<one line>"] [--plan "<path>"]
@@ -45,11 +58,15 @@ is `.agents/skills/dfmax`; at Step 0 it is recorded in `dfmax/config.md` so late
 can reconstruct it).
 
 After every update, print the recap: each step with its symbol from
-`dfmax/dashboard/status.md` — ✓ done, ⊘ skipped, → current, · pending, ✗ failed — then
+`dfmax/dashboard/status.md` — ✓ done, ⊘ skipped/disabled, → current, · pending,
+✗ failed — then
 announce the next step. If the next step is optional, ask "Take step N or skip it?";
 if the user says skip, run `--state skipped:<step-state> --detail "<reason>"` and
 continue to the following step. Mandatory steps just announce ("next: step 2 —
-requirements, starting").
+requirements, starting"). Steps marked `[disabled]` in the config checklist render as
+`⊘ disabled` on every dashboard update — from the first one, before the step is ever
+reached — and are never marked done (the script reads `dfmax/config.md` itself; no
+extra call is needed).
 
 After the recap, end every reply — every step, every iteration, even outside an active
 pipeline — with the **guidance table** (four columns, one row):

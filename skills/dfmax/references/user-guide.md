@@ -75,7 +75,8 @@ gate. You can hand-edit `config.md` any time — later steps read it fresh.
 ## The steps, one paragraph each
 
 After **every** step DFMAX updates the dashboard and prints a recap of the step table
-(✓ done, ⊘ skipped, → current, · pending, ✗ failed), then announces what comes next.
+(✓ done, ⊘ skipped, ⊘ disabled, → current, · pending, ✗ failed), then announces what
+comes next.
 
 **Step 1 — Brainstorm** *(optional)*. With you, DFMAX restates the problem, lists
 candidate approaches with honest trade-offs, and records the chosen approach **and why**
@@ -173,11 +174,16 @@ State markers you may see and what they mean:
   dashboard, fix the cause, and re-invoke the skill. Re-running the step and reaching its
   next state clears the failed marker — a marker only changes when a new explicit state
   says so.
-- `skipped:<step>` — you (or the config checklist) skipped an optional step. It stays
+- `skipped:<step>` — an optional step you skipped at the take-or-skip prompt. It stays
   skipped for the rest of the run; a later "everything before current is done" update
   never overwrites it with `done`.
-- Both markers are terminal: they survive subsequent dashboard updates, including
-  `--state done`. Only a new explicit state for that step changes them.
+- `⊘ disabled` — steps marked `[disabled]` in the config checklist (e.g. Steps 3/8 for
+  a non-versioned project). They show as disabled from the very first dashboard update
+  and are never marked done, even at `--state done`.
+- Skipped and failed markers are terminal: they survive subsequent dashboard updates,
+  including `--state done`. Only a new explicit state for that step changes them
+  (a disabled step is recomputed from the config on every run, so un-disabling it in
+  `dfmax/config.md` makes the dashboard show it normally again).
 
 ## Reading the dashboard
 

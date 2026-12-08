@@ -3,6 +3,32 @@
 All notable changes to DFMAX. Dates are ISO (YYYY-MM-DD). Versions are
 semantic: breaking.feature.fix.
 
+## [0.2.2] — 2026-12-08
+
+Second validation run (dfmax_test: a tkinter prime-checker GUI packaged to
+a standalone exe): two dashboard-fidelity defects surfaced and were fixed
+before this release.
+
+### Changed
+
+- **The dashboard no longer lags behind the run.** The update cadence is now
+  three moments, not one: step start (`--detail "started: …"`, the step shows
+  as → current while it runs), every accepted/declined option (take-or-skip,
+  grill-me, ponytail — recorded immediately on the current step), and step
+  end. `SKILL.md` and the step reference prescribe all three.
+
+### Added
+
+- **Config-disabled steps render as `⊘ disabled` from the first update.**
+  Steps marked `[disabled]` in the config checklist (e.g. Steps 3/8 for a
+  non-versioned project) used to be marked `done` when the pipeline reached
+  `done`. `update_dashboard.py` now reads `dfmax/config.md` and shows them as
+  `⊘ disabled` from the very first update onward, never marking them done —
+  an explicit state for that step still overrides, and un-disabling the step
+  in the config self-corrects on the next run. Symbol lists updated
+  (`SKILL.md`, `MANUAL.md`, `references/user-guide.md`,
+  `templates/config-template.md`); six new unit tests.
+
 ## [0.2.1] — 2026-12-08
 
 Validation-driven release: the framework was run end-to-end on a real

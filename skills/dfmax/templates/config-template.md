@@ -51,6 +51,7 @@
 ## Step checklist
 
 All steps 0–8. Mark `[x]` when done; delete or mark `disabled` a step the project doesn't need
+(disabled steps show as `⊘ disabled` on the dashboard from the first update)
 (e.g. skip visual review for headless projects). DFMAX resumes at the first unchecked step.
 
 - [ ] Step 0 — Bootstrap/config

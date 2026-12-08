@@ -138,5 +138,67 @@ class TestDashboard(unittest.TestCase):
             self.assertEqual(r.returncode, 2)
             self.assertIn("could not publish", r.stderr)
 
+    def test_disabled_steps_visible_on_first_update(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "dfmax"); p.mkdir(parents=True)
+            (p / "config.md").write_text(
+                "- [x] Step 0 — Bootstrap/config\n- [disabled] Step 3 — Branch (not versioned)\n"
+                "- [disabled] Step 8 — Commit/push (not versioned)\n", encoding="utf-8")
+            run(d, "--state", "step0-config")
+            status = pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8")
+            self.assertIn("| 3 — Branch | disabled |", status)
+            self.assertIn("| 8 — Commit | disabled |", status)
+            self.assertIn("| 0 — Config | current |", status)
+
+    def test_disabled_steps_not_done_at_done_state(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "dfmax"); p.mkdir(parents=True)
+            (p / "config.md").write_text(
+                "- [disabled] Step 3 — Branch\n- [disabled] Step 8 — Commit/push\n", encoding="utf-8")
+            run(d, "--state", "step4-coding")
+            run(d, "--state", "done")
+            status = pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8")
+            self.assertIn("| 3 — Branch | disabled |", status)
+            self.assertIn("| 8 — Commit | disabled |", status)
+            self.assertIn("| 4 — Coding | done |", status)
+
+    def test_explicit_state_overrides_disabled(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "dfmax"); p.mkdir(parents=True)
+            (p / "config.md").write_text("- [disabled] Step 3 — Branch\n", encoding="utf-8")
+            run(d, "--state", "step3-branch")
+            status = pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8")
+            self.assertIn("| 3 — Branch | current |", status)
+
+    def test_disabled_and_skipped_coexist(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "dfmax"); p.mkdir(parents=True)
+            (p / "config.md").write_text("- [disabled] Step 8 — Commit/push\n", encoding="utf-8")
+            run(d, "--state", "skipped:step7-documenting")
+            run(d, "--state", "done")
+            status = pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8")
+            self.assertIn("| 7 — Documenting | skipped |", status)
+            self.assertIn("| 8 — Commit | disabled |", status)
+
+    def test_no_config_backward_compat(self):
+        with tempfile.TemporaryDirectory() as d:
+            run(d, "--state", "done")
+            status = pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8")
+            self.assertIn("| 3 — Branch | done |", status)
+            self.assertIn("| 8 — Commit | done |", status)
+
+    def test_un_disable_step_in_config_recovers(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d, "dfmax"); p.mkdir(parents=True)
+            cfg = p / "config.md"
+            cfg.write_text("- [disabled] Step 3 — Branch\n", encoding="utf-8")
+            run(d, "--state", "step4-coding")
+            self.assertIn("| 3 — Branch | disabled |",
+                          pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8"))
+            cfg.write_text("- [ ] Step 3 — Branch\n", encoding="utf-8")
+            run(d, "--state", "step5-testing")
+            status = pathlib.Path(d, "dfmax/dashboard/status.md").read_text(encoding="utf-8")
+            self.assertIn("| 3 — Branch | done |", status)
+
 if __name__ == "__main__":
     unittest.main()

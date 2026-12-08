@@ -13,6 +13,11 @@ STATE is one of: step0-config, step1-brainstorm, step2-requirements,
 step3-branch, step4-coding, step5-testing, step6-iterating, step7-documenting,
 step8-commit, done, failed:<any step state>, or skipped:<any step state>.
 
+Steps marked `[disabled]` in the config checklist (`<root>/dfmax/config.md`, lines
+like `- [disabled] Step 3 — Branch (...)`) are rendered as `⊘ disabled` on every
+update — from the first one, before the step is ever reached — and are never marked
+done, not even at `--state done`.
+
 Exit codes: 0 on success, 2 if --root does not exist, if --state is invalid,
 if dashboard.html could not be written, or if --publish failed.
 Stdlib only.
@@ -20,6 +25,7 @@ Stdlib only.
 
 import argparse
 import html
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -114,6 +120,7 @@ ROW_SYMBOLS = {
     "current": "→ current",
     "failed": "✗ failed",
     "skipped": "⊘ skipped",
+    "disabled": "⊘ disabled",
     "pending": "· pending",
 }
 
@@ -155,12 +162,35 @@ def carried_markers(status_path: Path) -> dict:
     return markers
 
 
-def build_table(args, carried: dict) -> dict:
+def disabled_steps_from_config(config_path: Path) -> set:
+    """Read the config checklist and return the step states marked '[disabled]'
+    (lines like '- [disabled] Step 3 — Branch (...)'). Disabled steps render as
+    '⊘ disabled' from the first dashboard update onward — they are never marked
+    done, even at '--state done'. Recomputed on every run: un-disabling a step
+    in the config makes the dashboard show it normally again."""
+    disabled = set()
+    try:
+        text = config_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return disabled
+    for line in text.splitlines():
+        match = re.search(r"^\s*-\s*\[\s*disabled\s*\]\s*Step\s*(\d)", line,
+                          re.IGNORECASE)
+        if match:
+            idx = int(match.group(1))
+            if 0 <= idx < len(STATES) - 1:
+                disabled.add(STATES[idx])
+    return disabled
+
+
+def build_table(args, carried: dict, disabled: set = frozenset()) -> dict:
     """Compute the step table for this run. 'skipped'/'failed' markers carried
     from the previous status.md are terminal — they survive later updates,
     including '--state done' — EXCEPT when the new state explicitly targets
     the same step (a stepN state or failed:/skipped: of that step), which
-    replaces the carried marker."""
+    replaces the carried marker. Steps disabled in the config checklist are
+    overridden to 'disabled' last (config wins over computed done/pending and
+    carried markers), unless the current run explicitly targets that step."""
     table = {s: "pending" for s in STATES[:-1]}
     if args.state == "done":
         for s in STATES[:-1]:
@@ -180,6 +210,9 @@ def build_table(args, carried: dict) -> dict:
     for s, marker in carried.items():
         if s != current_step:
             table[s] = marker
+    for s in disabled:
+        if s != current_step:
+            table[s] = "disabled"
     return table
 
 
@@ -282,7 +315,8 @@ def main() -> int:
         return 2
 
     status_path = dashboard / "status.md"
-    table = build_table(args, carried_markers(status_path))
+    disabled = disabled_steps_from_config(root / "dfmax" / "config.md")
+    table = build_table(args, carried_markers(status_path), disabled)
 
     timestamp = datetime.now().isoformat(timespec="seconds")
     project_name = root.resolve().name
