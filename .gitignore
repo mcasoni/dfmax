@@ -1,0 +1,27 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# --- DFMAX runtime state ---
+# Any project where DFMAX runs gets a dfmax/ state folder (config.md, work/,
+# dashboard/). It is per-project runtime state and never belongs in git.
+# NOTE: the leading slash anchors this to the repo root only — it does NOT
+# ignore skills/dfmax/, which is the shipped skill and must be committed.
+/dfmax/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor/IDE ---
+.vscode/
+.idea/
+*.swp
+
+# --- Vendored upstream clones (do not commit work clones of upstream repos) ---
+/vendor/
